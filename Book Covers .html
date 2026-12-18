@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Covers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nav.css">
+
+    <style>
+
+:root {
+    --blue: #112B3B;
+    --offwhite: #E0E2E5;
+    --gold: #D5BD8B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--blue);
+    font-family: "Cormorant Garamond", serif;
+    color: var(--offwhite);
+}
+
+/* layout */
+.page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 6% 120px;
+}
+
+/* info box */
+.info-box {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    padding: 40px 36px;
+    background: var(--offwhite);
+    color: var(--blue);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    transform: rotate(-1.5deg);
+    animation: paperWipe 1.6s ease-in-out both;
+}
+
+.info-box h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+
+.intro {
+    font-family: sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+@keyframes paperWipe {
+    from { clip-path: inset(0 -40px 100% -40px); }
+    to   { clip-path: inset(-40px -40px -40px -40px); }
+}
+
+/* book covers */
+.book-side {
+    display: flex;
+    flex-direction: column;
+    gap: 90px;
+}
+
+.book-card {
+    width: 82%;
+    margin: 0 auto;
+}
+
+.book-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.6));
+}
+
+/* note cards */
+.note {
+    position: relative;
+    z-index: 3;
+    width: 88%;
+    margin: -22px 0 0 auto;
+    padding: 20px 24px 22px;
+    background: var(--offwhite);
+    color: var(--blue);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    transform: rotate(2.5deg);
+}
+
+.book-card:nth-child(even) .note {
+    margin: -22px auto 0 0;
+    transform: rotate(-2.5deg);
+}
+
+.note h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 6px;
+}
+
+.note p {
+    font-family: sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.note .meta {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(17, 43, 59, 0.25);
+}
+
+/* mobile */
+@media (max-width: 800px) {
+    .page {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .info-box {
+        position: relative;
+        top: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .info-box h1 { font-size: 40px; }
+    .book-card { width: 85%; }
+}
+
+/* MOCKUPS CAROUSEL */
+.mockups {
+    width: 100%;
+    padding: 70px 0 100px;
+}
+
+.mockups h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 48px;
+    color: var(--offwhite);
+    margin: 0 6% 25px;
+}
+
+.mockups-gallery {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 10px 6% 25px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+
+.mockups-gallery img {
+    flex: 0 0 70vw;
+    width: 70vw;
+    height: auto;
+    object-fit: contain;
+    scroll-snap-align: center;
+}
+
+@media (max-width: 800px) {
+    .mockups-gallery img {
+        flex-basis: 88vw;
+        width: 88vw;
+    }
+
+    .mockups h2 {
+        font-size: 38px;
+    }
+}
+/* TWO-IMAGE GALLERY */
+.detail-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    padding: 60px 6%;
+}
+
+.detail-gallery img {
+    width: 45%;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+}
+
+.detail-gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* ZOOM OVERLAY */
+.zoom-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    cursor: zoom-out;
+}
+
+.zoom-overlay img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.zoom-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: white;
+    font-family: sans-serif;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+    .detail-gallery {
+        gap: 15px;
+        padding: 40px 5%;
+    }
+
+    .detail-gallery img {
+        width: 48%;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#work" class="active">Work</a></li>
+        <li><a href="index.html#about">About Me</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<main class="page">
+
+    <div class="info-box">
+        <h1>Book Covers Collection</h1>
+
+        <p class="intro">
+            A collection of book covers inspired by literary classics.
+            Each design explores the themes, characters, and symbolism
+            of its story while bringing a shared visual identity to the collection.
+        </p>
+    </div>
+
+    <div class="book-side">
+
+        <div class="book-card">
+            <img class="book-img" src="Photos/Phantom Of The Opera.png" alt="Dr. Jekyll and Mr. Hyde book cover">
+            <div class="note">
+                <h3>The Strange Case of Dr. Jekyll and Mr. Hyde</h3>
+                <p>A story exploring the duality of human nature, the contrast between good and evil, and the hidden sides of identity.</p>
+             
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img class="book-img" src="Photos/The Pic Of Dorian.png" alt="The Picture of Dorian Gray book cover">
+            <div class="note">
+                <h3>The Picture of Dorian Gray</h3>
+                <p>A novel about vanity, beauty, corruption, and the consequences of trying to preserve one's appearance.</p>
+            </div>
+        </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- TWO-IMAGE GALLERY -->
+<section class="detail-gallery">
+
+    <img src="Photos/Phantom Of The Opera.png"
+         alt="Book cover detail 1"
+         onclick="openZoom(this.src)">
+
+    <img src="Photos/The Pic Of Dorian.png"
+         alt="Book cover detail 2"
+         onclick="openZoom(this.src)">
+
+</section>
+
+<!-- ZOOM OVERLAY -->
+<div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+
+    <span class="zoom-close">&times;</span>
+
+    <img id="zoomedImage" src="" alt="Enlarged book detail">
+
+</div>
+<!-- MOCKUPS CAROUSEL -->
+<section class="mockups">
+
+    <h2>Mockups</h2>
+
+    <div class="mockups-gallery">
+        <img src="Photos/Book MU 1 V1.png" alt="Book mockup 1">
+        <img src="Photos/Book MU 2 V1.png" alt="Book mockup 2">
+        <img src="Photos/ book tgther mu.png" alt="Book mockup 3">
+        <img src="Photos/Book MU 4.png" alt="Book mockup 4">
+    </div>
+
+</section>
+
+<script>
+function openZoom(imageSrc) {
+    document.getElementById("zoomedImage").src = imageSrc;
+    document.getElementById("zoomOverlay").style.display = "flex";
+}
+
+function closeZoom() {
+    document.getElementById("zoomOverlay").style.display = "none";
+}
+</script>
+</body>
+</html>
