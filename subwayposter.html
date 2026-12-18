@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subway Poster | Jasmine Diaz</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
+    <style>/* #112B3B  blue
+   #9B865E  gold
+   #E0E2E5  white
+   #611411  red
+*/
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #000;
+    color: #E0E2E5;
+    font-family: sans-serif;
+}
+
+/* Fade in on scroll (same idea as the home page, with a small upward drift) */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================
+   HERO (replaces .header)
+========================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Fades the bottom of the image into the black page */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0) 40%, #000 100%);
+}
+
+.hero-text {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    display: inline-block;
+    position: relative;   /* needed if you add sparkles */
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(48px, 9vw, 120px);
+    line-height: 1.05;
+    background: linear-gradient(110deg,
+                #ffffff 0%, #ffffff 40%,
+                #fff6d8 47%, #ffffff 50%, #fff6d8 53%,
+                #ffffff 60%, #ffffff 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+}
+
+@keyframes shimmer {
+    from { background-position: 100% 0; }
+    to   { background-position: -50% 0; }
+}
+
+.hero-text p {
+    font-size: clamp(16px, 2vw, 28px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #9B865E;
+    margin-top: 8px;
+}
+
+/* =========================
+   PROJECT SECTION (your layout, kept)
+========================= */
+
+.project-section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 60px;
+
+    width: 85%;
+    max-width: 1300px;
+    margin: 80px auto 140px;
+}
+
+/* TEXT BOX */
+
+.project-text {
+    width: 40%;
+    padding: 40px 36px;
+
+    border: 1px solid #9B865E;
+    background: rgba(17, 43, 59, 0.35);   /* faint navy tint so the box stands out from the black */
+    color: #E0E2E5;
+
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.project-text h2 {
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #9B865E;
+    margin-bottom: 12px;
+}
+
+.project-text h3 {
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: #E0E2E5;
+    margin-bottom: 24px;
+}
+
+.project-text p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* IMAGE COLUMN */
+
+.project-images {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.project-images img {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    border: 1px solid #9B865E;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+
+/* =========================
+   PHONES / SMALL SCREENS
+========================= */
+
+@media (max-width: 800px) {
+    .project-section {
+        flex-direction: column;
+        width: 90%;
+        margin: 40px auto 100px;
+    }
+
+    .project-text,
+    .project-images {
+        width: 100%;
+    }
+
+    .project-text {
+        position: static;
+    }
+}</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="jasminediazportfolio.html#home">Home</a></li>
+        <li><a href="jasminediazportfolio.html#work" class="active">Work</a></li>
+        <li><a href="jasminediazportfolio.html#about">About Me</a></li>
+        <li><a href="jasminediazportfolio.html#contact">Contact</a></li>
+    </ul>
+</nav>
+
+    <!-- Hero: image with the title sitting on it -->
+    <header class="hero">
+        <img src="Photos/SW-Full Image.PNG" alt="Subway poster banner">
+        <div class="hero-text">
+            <h1>Subway Poster</h1>
+            <p>Poster Design · 2026</p>
+        </div>
+    </header>
+
+    <!-- Chapter -->
+    <section class="project-section">
+
+        <div class="project-text hidden">
+            <h2>Chapter 01</h2>
+            <h3>Introduction</h3>
+            <p>
+                This project explores the different personalities,
+                characters, and experiences found throughout
+                New York City.
+            </p>
+        </div>
+
+        <div class="project-images">
+            <img class="hidden" src="Photos/SW-Day.jpg" alt="Project image 1">
+            <img class="hidden" src="Photos/SW-Afternoon.jpg" alt="Project image 2">
+            <img class="hidden" src="Photos/SW-Night.jpg" alt="Project image 3">
+        </div>
+
+    </section>
+
+
+
+    <script>
+        // Same fade-in-on-scroll as the home page
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.hidden').forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+</html>
