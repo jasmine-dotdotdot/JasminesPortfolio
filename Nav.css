@@ -1,0 +1,43 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: 28px 5%;
+    font-family: "Cormorant Garamond", serif;
+}
+
+.nav-links {
+    display: flex;
+    gap: 44px;
+    list-style: none;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.nav-links a {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #E0E2E5;
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.4s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9),
+                 0 0 14px rgba(190, 210, 255, 0.8),
+                 0 0 28px rgba(190, 210, 255, 0.5);
+}
+
+@media (max-width: 700px) {
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 13px; letter-spacing: 0.14em; }
+}
+
+
